@@ -216,3 +216,40 @@ export function getWishList() {
     return [];
   }
 }
+
+/* ====== Cart Page 추가수정 ====== */
+export function getCartList() {
+  try {
+    return JSON.parse(localStorage.getItem("musinsa_cart") || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+export function addToCart(product) {
+  const key = "musinsa_cart";
+  const list = getCartList();
+
+  const exists = list.find((x) => x.id === product.id);
+
+  const next = exists
+    ? list.map((x) =>
+        x.id === product.id ? { ...x, qty: Number(x.qty || 1) + 1 } : x,
+      )
+    : [
+        {
+          id: product.id,
+          name: product.name,
+          brand: product.brand,
+          thumbnailUrl: product.thumbnailUrl,
+          salePrice: product.salePrice,
+          price: product.price,
+          discountRate: product.discountRate,
+          qty: 1,
+        },
+        ...list,
+      ];
+
+  localStorage.setItem(key, JSON.stringify(next));
+  return next;
+}

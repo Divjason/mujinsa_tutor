@@ -8,6 +8,7 @@ import {
   toggleWish,
   getWishList,
   getRecentlyViewed,
+  addToCart,
 } from "./utils.js";
 import { loadData } from "./data.js";
 import { headerHTML, searchModalHTML, footerHTML } from "./partials.js";
@@ -23,7 +24,7 @@ function track(name, params = {}) {
 function setHeader(active) {
   qs("#app").insertAdjacentHTML("afterbegin", headerHTML(active));
   document.body.insertAdjacentHTML("beforeend", searchModalHTML());
-  document.body.insertAdjacentHTML("beforeend", footerHTML());
+  // document.body.insertAdjacentHTML("beforeend", footerHTML());
 }
 
 function openSearch() {
@@ -354,10 +355,50 @@ async function pageProduct() {
   qs("#pDc").textContent = `${product.discountRate}%`;
   qs("#pRating").textContent = product.rating.toFixed(1);
   qs("#pReviewCount").textContent = product.reviewCount.toLocaleString("ko-KR");
-  qs("#pShipping").textContent = product.shipping;
+  // qs("#pShipping").textContent = product.shipping;
+  let shippingText = "배송정보 없음";
+
+  if (typeof product.shipping === "string") {
+    shippingText = product.shipping;
+  } else if (product.shipping && typeof product.shipping === "object") {
+    shippingText =
+      product.shipping.type ||
+      product.shipping.name ||
+      product.shipping.method ||
+      "배송정보";
+  }
+
+  qs("#pShipping").textContent = shippingText;
   qs("#pSeller").textContent = product.seller;
   qs("#pStock").textContent = String(product.stock);
   qs("#pDesc").textContent = product.description;
+  qs("#detailImg").src = product.thumbnailUrl;
+  qs("#detailImg").alt = product.name;
+  qs("#detailBrand").textContent = product.brand;
+  qs("#detailName").textContent = product.name;
+  qs("#detailDesc").textContent = product.description;
+
+  const reviewTexts = (product.reviews || [])
+    .slice(0, 5)
+    .map((r) => r.text)
+    .filter(Boolean);
+
+  qs("#detailRecommendText").textContent =
+    `${product.name}은 데일리룩, 캐주얼 코디, 주말 외출룩에 활용하기 좋은 상품입니다. ` +
+    `현재 ${product.reviewCount.toLocaleString("ko-KR")}개의 리뷰와 평균 평점 ${product.rating.toFixed(1)}점을 기준으로 보면, ` +
+    `실제 고객 반응이 비교적 안정적으로 쌓인 상품입니다.`;
+
+  qs("#detailReviewSummary").innerHTML = reviewTexts.length
+    ? reviewTexts
+        .map(
+          (text) => `
+          <div class="detail-review-card">
+            “${escapeHtml(text)}”
+          </div>
+        `,
+        )
+        .join("")
+    : `<div class="detail-review-card">아직 등록된 리뷰가 없습니다.</div>`;
 
   // tags
   const tags = (product.tags || []).slice(0, 12);
@@ -396,13 +437,27 @@ async function pageProduct() {
       price: product.salePrice,
     }),
   );
-  qs("#btnCart2").addEventListener("click", () =>
+  // qs("#btnCart2").addEventListener("click", () =>
+  //   track("add_to_cart", {
+  //     item_id: product.id,
+  //     item_name: product.name,
+  //     price: product.salePrice,
+  //   }),
+  // );
+  qs("#btnCart2").addEventListener("click", () => {
+    addToCart(product);
+
     track("add_to_cart", {
       item_id: product.id,
       item_name: product.name,
       price: product.salePrice,
-    }),
-  );
+    });
+
+    const goCart = confirm("장바구니에 담았습니다. 장바구니로 이동할까요?");
+    if (goCart) {
+      location.href = "./cart.html";
+    }
+  });
 
   // WISH LIST: update address bar with product name
   const wishBtn = qs("#btnWish");

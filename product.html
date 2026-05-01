@@ -118,6 +118,30 @@
           </div>
 
           <div class="tabpanel" data-panel="detail">
+            <section class="detail-long">
+              <div class="detail-long__image">
+                <img id="detailImg" src="" alt="" />
+              </div>
+
+              <div class="detail-long__text">
+                <div id="detailBrand" class="detail-brand">브랜드</div>
+                <h2 id="detailName">상품명</h2>
+                <p id="detailDesc">상품 설명</p>
+              </div>
+
+              <div class="detail-long__section">
+                <h3>이 상품이 어울리는 상황</h3>
+                <p id="detailRecommendText"></p>
+              </div>
+
+              <div class="detail-long__section">
+                <h3>고객 리뷰 기반 포인트</h3>
+                <div
+                  id="detailReviewSummary"
+                  class="detail-review-summary"
+                ></div>
+              </div>
+            </section>
             <h2 style="margin: 0 0 10px 0">상세 설명</h2>
             <p style="margin: 0; color: #666; line-height: 1.8"></p>
             <div
@@ -144,18 +168,17 @@
               <h3 style="margin: 0 0 10px 0">구매 전 확인</h3>
               <ul style="margin: 0; color: #666; line-height: 1.8">
                 <li>배송/교환/반품 정책</li>
-                <li></li>
-                <li></li>
+                <li>세탁 시 주의사항</li>
+                <li>관리 및 보관방법</li>
               </ul>
             </div>
-
-            <div style="height: 900px"></div>
+            <!-- <div style="height: 900px"></div> -->
           </div>
 
           <div class="tabpanel" data-panel="reviews">
             <h2 style="margin: 0 0 10px 0">리뷰</h2>
             <div id="reviewList"></div>
-            <div style="height: 500px"></div>
+            <!-- <div style="height: 500px"></div> -->
           </div>
 
           <div class="tabpanel" data-panel="qna">
@@ -185,7 +208,7 @@
                 문의 등록
               </button>
             </form>
-            <div style="height: 600px"></div>
+            <!-- <div style="height: 600px"></div> -->
           </div>
         </section>
       </main>

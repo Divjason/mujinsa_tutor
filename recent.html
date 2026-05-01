@@ -95,9 +95,56 @@
             </nav>
           </div>
         </header>
-        <div style="height: 1200px"></div>
-        <a class="btn" href="./index.html">메인으로</a>
+        <!-- <div style="height: 1200px"></div>
+        <a class="btn" href="./index.html">메인으로</a> -->
+        <section class="recent-wrap">
+          <h1>최근 본 상품</h1>
+          <p>최근 상세페이지에서 확인한 상품을 다시 볼 수 있습니다.</p>
+
+          <div id="recentList" class="recent-list"></div>
+        </section>
+        <footer class="footer">
+          <div class="footer__inner">
+            <div><b>MUJINSA</b><br />최근본상품 페이지</div>
+          </div>
+        </footer>
       </main>
     </div>
+    <script type="module">
+      import { getRecentlyViewed, formatKRW } from "./utils.js";
+
+      const listEl = document.getElementById("recentList");
+      const recentItems = getRecentlyViewed();
+
+      if (!recentItems.length) {
+        listEl.innerHTML = `
+          <div class="empty-box">
+            <strong>최근 본 상품이 없습니다.</strong>
+            <p>상품 상세페이지를 방문하면 이곳에 자동으로 기록됩니다.</p>
+            <a class="btn" href="./index.html">상품 보러가기</a>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = recentItems
+          .map(
+            (p) => `
+              <article class="recent-card">
+                <a href="./product.html?id=${encodeURIComponent(p.id)}">
+                  <img src="${p.thumbnailUrl}" alt="${p.name}">
+                  <div class="recent-card__body">
+                    <div class="recent-brand">${p.brand}</div>
+                    <h2>${p.name}</h2>
+                    <p>
+                      <span>${p.discountRate}%</span>
+                      <strong>${formatKRW(p.salePrice)}</strong>
+                    </p>
+                  </div>
+                </a>
+              </article>
+            `,
+          )
+          .join("");
+      }
+    </script>
   </body>
 </html>
